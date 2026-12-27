@@ -7,7 +7,7 @@
   <title>Well@Work | Connected rehabilitation &amp; return to work</title>
   <meta name="description" content="Well@Work connects personalized rehabilitation plans, daily client activities, clinician progress review and return-to-work workflows in one web and mobile platform.">
   <link rel="icon" type="image/webp" href="assets/wellatwork-logo.webp">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261227b">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -87,7 +87,7 @@
         </div>
         <figure class="product-dashboard">
           <button class="screenshot-button" type="button" data-enlarge aria-label="Enlarge clinician dashboard"><img id="dashboard-image" src="assets/product/clinician-dashboard-v2.webp" alt="Well@Work clinician dashboard" width="2048" height="1371" loading="lazy"></button>
-          <figcaption id="dashboard-caption">Clinician workspace · Demo data</figcaption>
+          <figcaption id="dashboard-caption">Clinician workspace · Demo data</figcaption><p class="dashboard-hint">Tap or click to view full size <span aria-hidden="true">↗</span></p>
         </figure>
       </div>
     </div>
@@ -97,13 +97,30 @@
       <div><p class="eyebrow">WELL@WORK MOBILE</p><h2>A clear plan for <span class="accent">every day.</span></h2></div>
       <p>Care doesn't stop at the clinic door. Five everyday tools help clients follow their plan and stay connected.</p>
     </div>
-    <p class="gallery-hint">Select any screen to enlarge · Demo data</p>
-    <div class="mobile-gallery" aria-label="Well@Work app screens">
+    <div class="mobile-carousel" role="region" aria-roledescription="carousel" aria-label="Well@Work mobile app screens">
+      <div class="gallery-topline"><p class="gallery-hint">Explore the app · Demo data</p><button class="gallery-play" type="button" aria-label="Pause automatic rotation" hidden><span aria-hidden="true">Ⅱ</span> Pause</button></div>
+      <div class="gallery-stage">
+        <button class="gallery-arrow" type="button" data-gallery-prev aria-label="Previous app screen" hidden><span aria-hidden="true">‹</span></button>
+        <div class="mobile-gallery" id="app-screens">
       <article class="mobile-card"><button class="screenshot-button mobile-shot" type="button" data-enlarge aria-label="Enlarge Daily Pulse screenshot"><img src="assets/product/mobile-dashboard.webp" alt="Daily Pulse dashboard and next activity" width="868" height="1808" loading="lazy"></button><h3>Daily Pulse</h3><p>See today's plan at a glance.</p></article>
       <article class="mobile-card"><button class="screenshot-button mobile-shot" type="button" data-enlarge aria-label="Enlarge Plan Activities screenshot"><img src="assets/product/mobile-plan-activity.webp" alt="Plan activities screen" width="868" height="1808" loading="lazy"></button><h3>Plan activities</h3><p>Build a daily or weekly routine.</p></article>
       <article class="mobile-card"><button class="screenshot-button mobile-shot" type="button" data-enlarge aria-label="Enlarge Daily Progress screenshot"><img src="assets/product/mobile-daily-progress.webp" alt="Daily progress and outcomes screen" width="868" height="1808" loading="lazy"></button><h3>Daily progress</h3><p>Review activity outcomes.</p></article>
       <article class="mobile-card"><button class="screenshot-button mobile-shot" type="button" data-enlarge aria-label="Enlarge Calendar screenshot"><img src="assets/product/mobile-calendar.webp" alt="Client calendar screen" width="868" height="1808" loading="lazy"></button><h3>Calendar</h3><p>Keep activities and sessions in view.</p></article>
       <article class="mobile-card"><button class="screenshot-button mobile-shot" type="button" data-enlarge aria-label="Enlarge Resource Library screenshot"><img src="assets/product/mobile-library.webp" alt="Resource library screen" width="868" height="1808" loading="lazy"></button><h3>Resource library</h3><p>Access practical care resources.</p></article>
+        </div>
+        <button class="gallery-arrow" type="button" data-gallery-next aria-label="Next app screen" hidden><span aria-hidden="true">›</span></button>
+      </div>
+      <div class="gallery-bottom" hidden>
+        <div class="gallery-dots" role="group" aria-label="Choose an app screen">
+          <button type="button" data-gallery-index="0" aria-label="Daily Pulse" aria-current="true"><span></span></button>
+          <button type="button" data-gallery-index="1" aria-label="Plan activities"><span></span></button>
+          <button type="button" data-gallery-index="2" aria-label="Daily progress"><span></span></button>
+          <button type="button" data-gallery-index="3" aria-label="Calendar"><span></span></button>
+          <button type="button" data-gallery-index="4" aria-label="Resource library"><span></span></button>
+        </div>
+        <p class="gallery-caption">Select any screen to enlarge</p>
+        <p class="sr-only" id="gallery-announcement" aria-live="polite"></p>
+      </div>
     </div>
   </section>
   <section class="solutions-section" id="features">
@@ -147,6 +164,6 @@
   </div>
 </footer>
 <dialog id="screenshot-dialog" class="screenshot-dialog" aria-label="Enlarged product screenshot"><button type="button" class="dialog-close" aria-label="Close screenshot">×</button><img id="enlarged-screenshot" alt=""><p id="enlarged-caption"></p></dialog>
-<script src="app.js"></script>
+<script src="app.js?v=20261227b"></script>
 </body>
 </html>

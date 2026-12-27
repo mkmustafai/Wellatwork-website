@@ -49,3 +49,57 @@ document.querySelectorAll('[data-enlarge]').forEach(button=>button.addEventListe
 dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{if(opener)opener.focus()});
 dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
+
+// Five original app screens, shown three at a time on desktop and one on handhelds.
+const carousel=document.querySelector('.mobile-carousel');
+const gallery=carousel.querySelector('.mobile-gallery');
+const cards=[...gallery.querySelectorAll('.mobile-card')];
+cards.forEach((card,i)=>card.dataset.screenIndex=i);
+const dots=[...carousel.querySelectorAll('[data-gallery-index]')];
+const play=carousel.querySelector('.gallery-play');
+const compact=matchMedia('(max-width:760px)');
+const reducedMotion=matchMedia('(prefers-reduced-motion:reduce)');
+const galleryAnnouncement=document.getElementById('gallery-announcement');
+let activeScreen=0, rotating=!reducedMotion.matches, galleryVisible=false, mouseInside=false, galleryFocused=false, timer;
+function displayScreens(announce=false){
+  const count=compact.matches?1:3;
+  const ordered=Array.from({length:cards.length},(_,i)=>cards[(activeScreen+i)%cards.length]);
+  if(gallery.firstElementChild!==ordered[0])ordered.forEach(card=>gallery.append(card));
+  ordered.forEach((card,i)=>card.hidden=i>=count);
+  dots.forEach((dot,i)=>{if(i===activeScreen)dot.setAttribute('aria-current','true');else dot.removeAttribute('aria-current')});
+  if(announce)galleryAnnouncement.textContent='Showing '+cards[activeScreen].querySelector('h3').textContent+' ('+(activeScreen+1)+' of '+cards.length+')';
+}
+function scheduleRotation(){
+  clearTimeout(timer);
+  if(rotating&&galleryVisible&&!mouseInside&&!galleryFocused&&!document.hidden&&!dialog.open){
+    timer=setTimeout(()=>{activeScreen=(activeScreen+1)%cards.length;displayScreens();scheduleRotation()},6500);
+  }
+}
+function updateRotation(){
+  play.setAttribute('aria-label',rotating?'Pause automatic rotation':'Start automatic rotation');
+  play.innerHTML=rotating?'<span aria-hidden="true">Ⅱ</span> Pause':'<span aria-hidden="true">▶</span> Play';
+  scheduleRotation();
+}
+function chooseScreen(index){
+  rotating=false;
+  activeScreen=(index+cards.length)%cards.length;
+  displayScreens(true);
+  updateRotation();
+}
+carousel.querySelector('[data-gallery-prev]').addEventListener('click',()=>chooseScreen(activeScreen-1));
+carousel.querySelector('[data-gallery-next]').addEventListener('click',()=>chooseScreen(activeScreen+1));
+dots.forEach((dot,i)=>dot.addEventListener('click',()=>chooseScreen(i)));
+play.addEventListener('click',()=>{rotating=!rotating;if(rotating)galleryFocused=false;updateRotation()});
+carousel.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){mouseInside=true;scheduleRotation()}});
+carousel.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){mouseInside=false;scheduleRotation()}});
+carousel.addEventListener('focusin',()=>{galleryFocused=true;scheduleRotation()});
+carousel.addEventListener('focusout',e=>{galleryFocused=carousel.contains(e.relatedTarget);scheduleRotation()});
+compact.addEventListener('change',()=>{displayScreens();scheduleRotation()});
+reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches){rotating=false;updateRotation()}});
+document.addEventListener('visibilitychange',scheduleRotation);
+dialog.addEventListener('close',scheduleRotation);
+new IntersectionObserver(entries=>{galleryVisible=entries[0].isIntersecting;scheduleRotation()},{threshold:.15}).observe(carousel);
+carousel.classList.add('is-enhanced');
+carousel.querySelectorAll('.gallery-arrow,.gallery-play,.gallery-bottom').forEach(el=>el.hidden=false);
+displayScreens();
+updateRotation();
