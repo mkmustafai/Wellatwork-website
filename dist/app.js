@@ -1,20 +1,51 @@
-const views={client:{label:'THE CLIENT EXPERIENCE',title:'A clear plan. A more confident day.',copy:"Know what's next, record daily activities, and see progress across the categories that matter to your care plan.",list:["Today's activities in one place","Simple outcome check-ins","Category-level progress"],kicker:'YOUR PERSONAL WORKSPACE',dash:'Your week at a glance',metrics:[['Planned activities','12'],['Completed','9'],['Upcoming sessions','2']],chart:'Weekly activity progress',summary:'Your focus areas'},clinician:{label:'THE CLINICIAN EXPERIENCE',title:'More context. More connected care.',copy:'Move from a client overview to a treatment plan, with daily activity outcomes available to inform the next conversation.',list:['Find and filter your clients','Review activity outcomes','Manage personalized treatment plans'],kicker:'CLINICIAN WORKSPACE',dash:'Your care team overview',metrics:[['Assigned clients','24'],['Sessions this week','8'],['Plans to review','3']],chart:'Activity outcomes this week',summary:'Care plan categories'},operations:{label:'THE ADMINISTRATOR EXPERIENCE',title:'The whole journey. In clearer view.',copy:'Manage clients and their care journeys, review onboarding and programme performance, and monitor activity across your service.',list:['Track clients across journey stages','Monitor programme and onboarding metrics','Manage client and clinician accounts'],kicker:'OPERATIONS WORKSPACE',dash:'Your service at a glance',metrics:[['Open client files','86'],['Care team members','12'],['Pending workflows','7']],chart:'Weekly service activity',summary:'Program participation'}};
-const dashboards={
- client:{file:'client-dashboard',name:'Client',alt:'Well@Work client dashboard with category progress, assessments, appointments and resources',width:2048,height:1371},
- clinician:{file:'clinician-dashboard-v2',name:'Clinician',alt:'Well@Work clinician dashboard with client overview, progress and quick actions',width:2048,height:1371},
- operations:{file:'admin-dashboard',name:'Administrator',alt:'Well@Work administration dashboard with client journey stages, programme distribution, onboarding and management metrics',width:2048,height:1371}
+'use strict';
+const views = {
+  clinician: {label:'CLINICIAN WORKSPACE',title:"See the full picture of your client's care.",copy:'Review client progress, manage treatment plans and prepare for each session using recorded daily outcomes.',list:['Personalized treatment activities','Planned and recorded outcome review','Client dashboards and appointments'],file:'clinician-dashboard-v2',name:'Clinician',alt:'Well@Work clinician dashboard with client overview, progress and quick actions'},
+  client: {label:'CLIENT WORKSPACE',title:'A clear plan. A more confident day.',copy:'Know what is next, record daily activities and understand progress across the categories that matter to your care plan.',list:["Today's activities in one place",'Simple activity outcome check-ins','Category-level progress and resources'],file:'client-dashboard',name:'Client',alt:'Well@Work client dashboard with category progress, assessments, appointments and resources'},
+  operations: {label:'ADMINISTRATOR WORKSPACE',title:'A clearer view across your service.',copy:'Manage client journeys, review onboarding and program performance, and monitor activity across your service.',list:['Client and care-stage visibility','Program and onboarding indicators','Client and clinician account management'],file:'admin-dashboard',name:'Administrator',alt:'Well@Work administration dashboard with client journey stages, program distribution and management metrics'}
 };
-document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>{
- const v=views[button.dataset.tab], d=dashboards[button.dataset.tab];
- document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-selected',String(b===button));b.tabIndex=b===button?0:-1});
- for(const [id,value] of Object.entries({'view-label':v.label,'view-title':v.title,'view-copy':v.copy}))document.getElementById(id).textContent=value;
- document.getElementById('view-list').replaceChildren(...v.list.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
- const img=document.getElementById('dashboard-image');img.src='assets/product/'+d.file+'.webp';img.alt=d.alt;img.width=d.width;img.height=d.height;
- document.getElementById('dashboard-caption').textContent=d.name+' workspace · Demo data';
- img.parentElement.setAttribute('aria-label','Enlarge '+d.name.toLowerCase()+' dashboard');
+const tabs = [...document.querySelectorAll('[data-tab]')];
+const panel = document.getElementById('product-panel');
+function selectTab(button, focus=false) {
+  const v=views[button.dataset.tab];
+  if(!v) return;
+  tabs.forEach(b=>{b.setAttribute('aria-selected',String(b===button));b.tabIndex=b===button?0:-1});
+  panel.setAttribute('aria-labelledby',button.id);
+  for(const [id,value] of Object.entries({'view-label':v.label,'view-title':v.title,'view-copy':v.copy})) document.getElementById(id).textContent=value;
+  document.getElementById('view-list').replaceChildren(...v.list.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+  const img=document.getElementById('dashboard-image');
+  img.src='assets/product/'+v.file+'.webp';img.alt=v.alt;
+  document.getElementById('dashboard-caption').textContent=v.name+' workspace · Demo data';
+  img.parentElement.setAttribute('aria-label','Enlarge '+v.name.toLowerCase()+' dashboard');
+  if(focus) button.focus();
+}
+tabs.forEach(b=>b.addEventListener('click',()=>selectTab(b)));
+document.querySelector('.tabs').addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();const i=tabs.indexOf(document.activeElement);
+  const next=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;
+  selectTab(tabs[next],true);
+});
+const menu=document.querySelector('.menu-toggle'), nav=document.getElementById('main-nav');
+function setMenu(open){menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close menu':'Open menu');nav.classList.toggle('open',open)}
+menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){setMenu(false);menu.focus()}});
+document.getElementById('demo-form').addEventListener('submit',e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const body=['Hello Well@Work team,','','I would like to arrange a demo.','','Name: '+f.get('name'),'Work email: '+f.get('email'),'Organization: '+f.get('organization'),'Interested in: '+f.get('interest'),'','Please contact me to discuss a suitable time.'].join('\n');
+  const uri='mailto:hello@wellatwork.ae?subject='+encodeURIComponent('Well@Work demo request - '+f.get('organization'))+'&body='+encodeURIComponent(body);
+  document.getElementById('form-status').textContent='If your email app opens, send the prepared message to complete your request. Nothing has been sent by this site.';
+  location.href=uri;
+});
+const dialog=document.getElementById('screenshot-dialog'), enlarged=document.getElementById('enlarged-screenshot');
+let opener;
+document.querySelectorAll('[data-enlarge]').forEach(button=>button.addEventListener('click',()=>{
+  const img=button.querySelector('img');opener=button;
+  enlarged.src=img.currentSrc||img.src;enlarged.alt=img.alt;
+  document.getElementById('enlarged-caption').textContent=img.alt+' · Demo data';
+  dialog.showModal();
 }));
-document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const bs=[...document.querySelectorAll('[data-tab]')],i=bs.indexOf(document.activeElement);const next=e.key==='Home'?0:e.key==='End'?2:(i+(e.key==='ArrowRight'?1:2))%3;bs[next].focus();bs[next].click()});
-document.getElementById('demo-form').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const body=`Hello Well@Work team,\n\nI'd like to arrange a demo.\n\nName: ${f.get('name')}\nWork email: ${f.get('email')}\nOrganization: ${f.get('organization')}\nInterested in: ${f.get('interest')}\n\nPlease contact me to discuss a suitable time.`;location.href=`mailto:hello@wellatwork.ae?subject=${encodeURIComponent('Well@Work demo request — '+f.get('organization'))}&body=${encodeURIComponent(body)}`;document.getElementById('form-status').textContent='Your email draft is ready in your email app. Please send it to complete your request. You can also email hello@wellatwork.ae directly.'});
-
-const dialog=document.getElementById('screenshot-dialog'), enlarged=document.getElementById('enlarged-screenshot');document.querySelectorAll('[data-enlarge]').forEach(button=>button.addEventListener('click',()=>{const img=button.querySelector('img');enlarged.src=img.currentSrc||img.src;enlarged.alt=img.alt;document.getElementById('enlarged-caption').textContent=img.alt+' · Demo data';dialog.showModal()}));dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-
+dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{if(opener)opener.focus()});
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
