@@ -43,7 +43,7 @@ let opener;
 document.querySelectorAll('[data-enlarge]').forEach(button=>button.addEventListener('click',()=>{
   const img=button.querySelector('img');opener=button;
   enlarged.src=img.currentSrc||img.src;enlarged.alt=img.alt;
-  document.getElementById('enlarged-caption').textContent=img.alt+' · Demo data';
+  document.getElementById('enlarged-caption').textContent=img.alt+(button.hasAttribute('data-concept-preview')?' · Concept preview · Fictional data':' · Demo data');
   dialog.showModal();
 }));
 dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
@@ -103,3 +103,34 @@ carousel.classList.add('is-enhanced');
 carousel.querySelectorAll('.gallery-arrow,.gallery-play,.gallery-bottom').forEach(el=>el.hidden=false);
 displayScreens();
 updateRotation();
+
+// Planned feature concepts. These mockups are illustrative, not released functionality.
+const concepts={
+  copilot:{label:'01 / AI CLINICAL COPILOT',name:'AI Clinical Copilot',title:'Better prepared for the next session.',copy:"Turn existing session notes into structured follow-ups and a reviewable briefing, using the context of the client's recovery plan.",points:['Upload SOAP/DAP notes or transcripts','Surface unresolved questions and follow-up actions','Prepare clinician-reviewed next-session briefings'],file:'ai-clinical-copilot',alt:'AI Clinical Copilot concept showing clinical note upload, follow-up actions and a next-session briefing'},
+  recovery:{label:'02 / RECOVERY INTELLIGENCE',name:'Recovery Intelligence',title:'See recovery as a journey, not a snapshot.',copy:'Bring together activity adherence, functional measures and clinical milestones to support informed conversations about progress over time.',points:['Review multi-week adherence trends','Track functional progress and recovery milestones','Explore longitudinal outcome summaries'],file:'recovery-intelligence',alt:'Recovery Intelligence concept showing adherence trends, functional progress and a recovery milestone tracker'},
+  rtw:{label:'03 / SMART RTW MANAGEMENT',name:'Smart RTW Management',title:'Coordinate each step back to work.',copy:'Support graduated return-to-work planning with clear phases, work capacity, approved restrictions and review milestones.',points:['Plan graduated return-to-work stages','Review capacity and work restrictions','Follow case milestones and outstanding actions'],file:'smart-rtw',alt:'Smart Return-to-Work Management concept showing a graduated timeline, capacity and restrictions matrix, and active cases'},
+  coach:{label:'04 / DIGITAL RECOVERY COACH',name:'Digital Recovery Coach',title:'Make daily recovery more manageable.',copy:'Support clients between sessions with personalized guidance and check-ins grounded in their clinician-approved plan.',points:['Offer practical pacing and daily guidance','Encourage supportive check-ins','Review achievable daily micro-actions'],file:'digital-recovery-coach',alt:'Digital Recovery Coach concept showing pacing guidance, a coach check-in and daily micro-actions'},
+  portal:{label:'05 / EMPLOYER & INSURER PORTAL',name:'Employer & Insurer Portal',title:'Share the right information with the right people.',copy:'Design controlled case visibility for authorized employer and insurer stakeholders, without unnecessary clinical detail.',points:['View approved return-to-work milestones','Review permitted capacity and restrictions','Support consent-aware case coordination'],file:'employer-insurer',alt:'Employer and Insurer Portal concept showing consent notices, authorized return-to-work case summaries and reviews'},
+  predictive:{label:'06 / PREDICTIVE ANALYTICS',name:'Predictive Analytics',title:'Identify potential barriers earlier.',copy:'Explore how longitudinal data could help care teams identify cases that may benefit from review. Predictions would be subject to validation, not automated clinical decisions.',points:['Explore possible delay and disengagement indicators','Review contributing factors and trends','Require model validation and clinician oversight'],file:'predictive-analytics',alt:'Predictive Analytics concept showing illustrative risk and adherence trends, validation status and a clinician review queue'}
+};
+const conceptButtons=[...document.querySelectorAll('[data-concept]')];
+const conceptPanel=document.getElementById('concept-panel');
+function selectConcept(button,focus=false){
+  const c=concepts[button.dataset.concept];if(!c)return;
+  conceptButtons.forEach(b=>{b.setAttribute('aria-selected',String(b===button));b.tabIndex=b===button?0:-1});
+  conceptPanel.setAttribute('aria-labelledby',button.id);
+  [['concept-label',c.label],['concept-title',c.title],['concept-copy',c.copy],['concept-caption',c.name+' · Concept preview · Fictional data']].forEach(([id,value])=>document.getElementById(id).textContent=value);
+  document.getElementById('concept-points').replaceChildren(...c.points.map(p=>{const li=document.createElement('li');li.textContent=p;return li}));
+  const image=document.getElementById('concept-image');image.src='assets/concepts/'+c.file+'.webp';image.alt=c.alt;
+  image.parentElement.setAttribute('aria-label','Enlarge '+c.name+' concept');
+  if(focus)button.focus();
+}
+conceptButtons.forEach(b=>b.addEventListener('click',()=>selectConcept(b)));
+document.querySelector('.concept-tabs').addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+  e.preventDefault();const i=conceptButtons.indexOf(document.activeElement);
+  const columns=getComputedStyle(e.currentTarget).gridTemplateColumns.split(' ').length;
+  const offset=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:e.key==='ArrowUp'?-columns:columns;
+  const next=e.key==='Home'?0:e.key==='End'?conceptButtons.length-1:(i+offset+conceptButtons.length)%conceptButtons.length;
+  selectConcept(conceptButtons[next],true);
+});
