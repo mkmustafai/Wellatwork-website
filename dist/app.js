@@ -115,10 +115,21 @@ const concepts={
 };
 const conceptButtons=[...document.querySelectorAll('[data-concept]')];
 const conceptPanel=document.getElementById('concept-panel');
+const conceptSelect=document.getElementById('concept-select');
+const conceptCounter=document.getElementById('concept-selector-count');
+const conceptMobile=matchMedia('(max-width:760px)');
+function updateConceptPanelRole(){
+  const selected=conceptButtons.find(b=>b.getAttribute('aria-selected')==='true')||conceptButtons[0];
+  conceptPanel.setAttribute('role',conceptMobile.matches?'region':'tabpanel');
+  conceptPanel.setAttribute('aria-labelledby',conceptMobile.matches?'concept-title':selected.id);
+}
+
 function selectConcept(button,focus=false){
   const c=concepts[button.dataset.concept];if(!c)return;
   conceptButtons.forEach(b=>{b.setAttribute('aria-selected',String(b===button));b.tabIndex=b===button?0:-1});
-  conceptPanel.setAttribute('aria-labelledby',button.id);
+  conceptSelect.value=button.dataset.concept;
+  conceptCounter.textContent='Feature '+String(conceptButtons.indexOf(button)+1).padStart(2,'0')+' of '+String(conceptButtons.length).padStart(2,'0');
+  updateConceptPanelRole();
   [['concept-label',c.label],['concept-title',c.title],['concept-copy',c.copy],['concept-caption',c.name+' · Concept preview · Fictional data']].forEach(([id,value])=>document.getElementById(id).textContent=value);
   document.getElementById('concept-points').replaceChildren(...c.points.map(p=>{const li=document.createElement('li');li.textContent=p;return li}));
   const image=document.getElementById('concept-image');image.src='assets/concepts/'+c.file+'.webp';image.alt=c.alt;
@@ -134,3 +145,15 @@ document.querySelector('.concept-tabs').addEventListener('keydown',e=>{
   const next=e.key==='Home'?0:e.key==='End'?conceptButtons.length-1:(i+offset+conceptButtons.length)%conceptButtons.length;
   selectConcept(conceptButtons[next],true);
 });
+
+// Native feature picker on narrow screens, synchronized with desktop tabs.
+conceptSelect.addEventListener('change',()=>selectConcept(conceptButtons.find(b=>b.dataset.concept===conceptSelect.value)));
+function stepConcept(delta){
+  const i=conceptButtons.findIndex(b=>b.dataset.concept===conceptSelect.value);
+  selectConcept(conceptButtons[(i+delta+conceptButtons.length)%conceptButtons.length]);
+}
+document.querySelector('[data-concept-prev]').addEventListener('click',()=>stepConcept(-1));
+document.querySelector('[data-concept-next]').addEventListener('click',()=>stepConcept(1));
+conceptMobile.addEventListener('change',updateConceptPanelRole);
+document.getElementById('intelligence').classList.add('concept-mobile-ready');
+updateConceptPanelRole();

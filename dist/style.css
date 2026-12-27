@@ -244,3 +244,20 @@ footer a:hover{color:white}
 @media(max-width:1120px){.concept-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:850px){.concept-panel{grid-template-columns:1fr;max-width:710px;margin:auto;gap:22px}.concept-dashboard{grid-row:1}.concept-copy{text-align:center;margin:auto;max-width:600px}.concept-copy .check-list{text-align:left;width:fit-content;margin-inline:auto}.concept-tabs button{text-align:center}}
 @media(max-width:560px){.concept-tabs{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:19px;gap:4px;padding:5px}.concept-tabs button{font-size:12px;min-height:49px;justify-content:flex-start;text-align:left;padding:7px 6px}.intelligence-heading{margin-bottom:19px}.concept-badge{font-size:10px}.concept-copy h3{font-size:26px}.concept-disclaimer{font-size:11px}}
+
+/* A single native feature selector replaces the crowded tab grid only on phones. */
+.concept-mobile-selector{display:none}
+@media(max-width:760px){
+  .concept-mobile-ready .concept-tabs{display:none}
+  .concept-mobile-ready .concept-mobile-selector{display:block;margin-bottom:17px;padding:9px 11px 11px;border:1px solid #e5dbee;border-radius:14px;background:linear-gradient(140deg,#f9f6fe,#f1ebfa)}
+  .concept-selector-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .concept-selector-count{font-size:11px;line-height:1.4;letter-spacing:.8px;text-transform:uppercase;color:var(--purple);font-weight:750;padding-left:3px}
+  .concept-selector-arrows{display:flex;gap:6px}
+  .concept-selector-arrows button{display:grid;place-items:center;width:44px;height:40px;border:1px solid #ded3eb;border-radius:10px;background:#fff;color:var(--purple);cursor:pointer;padding:0}
+  .concept-selector-arrows button span{font-size:27px;line-height:1;transform:translateY(-1px)}
+  .concept-selector-arrows button:active{background:#e9dff7}
+  .concept-select-wrap{position:relative}
+  #concept-select{display:block;appearance:none;-webkit-appearance:none;min-height:48px;width:100%;margin:0;padding:11px 37px 11px 13px;font-size:16px;line-height:1.4;font-weight:700;color:var(--deep);background:#fff;border:1px solid #d9c9ed;border-radius:9px;cursor:pointer}
+  .concept-select-chevron{position:absolute;right:16px;top:50%;width:9px;height:9px;border-right:2px solid var(--purple);border-bottom:2px solid var(--purple);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  .concept-selector-arrows button:focus-visible,#concept-select:focus-visible{outline-offset:2px}
+}

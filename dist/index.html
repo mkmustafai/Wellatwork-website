@@ -7,7 +7,7 @@
   <title>Well@Work | Connected rehabilitation &amp; return to work</title>
   <meta name="description" content="Well@Work connects personalized rehabilitation plans, daily client activities, clinician progress review and return-to-work workflows in one web and mobile platform.">
   <link rel="icon" type="image/webp" href="assets/wellatwork-logo.webp">
-  <link rel="stylesheet" href="style.css?v=20261227d">
+  <link rel="stylesheet" href="style.css?v=20261227e">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -106,6 +106,26 @@
         <button type="button" id="concept-tab-portal" data-concept="portal" role="tab" aria-controls="concept-panel" aria-selected="false" tabindex="-1"><span>05</span> Employer &amp; Insurer Portal</button>
         <button type="button" id="concept-tab-predictive" data-concept="predictive" role="tab" aria-controls="concept-panel" aria-selected="false" tabindex="-1"><span>06</span> Predictive Analytics</button>
       </div>
+      <div class="concept-mobile-selector" role="group" aria-label="Browse planned features">
+        <div class="concept-selector-top">
+          <p class="concept-selector-count" id="concept-selector-count" aria-live="polite" aria-atomic="true">Feature 01 of 06</p>
+          <div class="concept-selector-arrows">
+            <button type="button" data-concept-prev aria-label="Previous feature" aria-controls="concept-panel"><span aria-hidden="true">‹</span></button>
+            <button type="button" data-concept-next aria-label="Next feature" aria-controls="concept-panel"><span aria-hidden="true">›</span></button>
+          </div>
+        </div>
+        <div class="concept-select-wrap">
+          <select id="concept-select" aria-label="Choose a planned feature" aria-controls="concept-panel">
+            <option value="copilot">AI Clinical Copilot</option>
+            <option value="recovery">Recovery Intelligence</option>
+            <option value="rtw">Smart RTW Management</option>
+            <option value="coach">Digital Recovery Coach</option>
+            <option value="portal">Employer &amp; Insurer Portal</option>
+            <option value="predictive">Predictive Analytics</option>
+          </select>
+          <span class="concept-select-chevron" aria-hidden="true"></span>
+        </div>
+      </div>
       <div class="concept-panel" id="concept-panel" role="tabpanel" aria-labelledby="concept-tab-copilot">
         <div class="showcase-copy concept-copy">
           <p id="concept-label" class="eyebrow">01 / AI CLINICAL COPILOT</p>
@@ -195,6 +215,6 @@
   </div>
 </footer>
 <dialog id="screenshot-dialog" class="screenshot-dialog" aria-label="Enlarged product screenshot"><button type="button" class="dialog-close" aria-label="Close screenshot">×</button><img id="enlarged-screenshot" alt=""><p id="enlarged-caption"></p></dialog>
-<script src="app.js?v=20261227d"></script>
+<script src="app.js?v=20261227e"></script>
 </body>
 </html>
