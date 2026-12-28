@@ -7,7 +7,7 @@
   <title>Well@Work | Connected rehabilitation &amp; return to work</title>
   <meta name="description" content="Well@Work connects personalized rehabilitation plans, daily client activities, clinician progress review and return-to-work workflows in one web and mobile platform.">
   <link rel="icon" type="image/webp" href="assets/wellatwork-logo.webp">
-  <link rel="stylesheet" href="style.css?v=20261227e">
+  <link rel="stylesheet" href="style.css?v=20261228a">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -20,7 +20,7 @@
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
     <nav id="main-nav" aria-label="Main navigation">
       <a href="#platform">How it works</a>
-      <a href="#experience">Product tour</a><a href="#intelligence">Intelligence</a>
+      <a href="#experience">Product tour</a><a href="#documents">Documents</a><a href="#intelligence">Intelligence</a>
       <a href="#mobile-app">Mobile app</a>
       <a href="#features">Solutions</a>
     </nav>
@@ -55,7 +55,7 @@
     </div>
   </section>
   <div class="capability-bar" aria-label="Core capabilities">
-    <div class="container capability-inner"><span><b>01</b> Personalized activity plans</span><span><b>02</b> Daily client check-ins</span><span><b>03</b> Clinical progress insights</span><span><b>04</b> Return-to-work support</span></div>
+    <div class="container capability-inner"><span><b>01</b> Personalized activity plans</span><span><b>02</b> Daily client check-ins</span><span><b>03</b> Clinical progress insights</span><span><b>04</b> Return-to-work support</span><span><b>05</b> <a href="#documents">Clinical documents</a></span></div>
   </div>
   <section class="section container" id="platform">
     <div class="section-heading">
@@ -89,6 +89,29 @@
           <button class="screenshot-button" type="button" data-enlarge aria-label="Enlarge clinician dashboard"><img id="dashboard-image" src="assets/product/clinician-dashboard-v2.webp" alt="Well@Work clinician dashboard" width="2048" height="1371" loading="lazy"></button>
           <figcaption id="dashboard-caption">Clinician workspace · Demo data</figcaption><p class="dashboard-hint">Tap or click to view full size <span aria-hidden="true">↗</span></p>
         </figure>
+      </div>
+    </div>
+  </section>
+  <section class="section documents-section" id="documents" aria-labelledby="documents-title">
+    <div class="container document-layout">
+      <div class="document-intro">
+        <p class="eyebrow document-eyebrow">CLINICAL DOCUMENT MANAGEMENT <span class="document-badge">UI preview</span></p>
+        <h2 id="documents-title">From template to <span class="accent">signed document.</span></h2>
+        <p class="document-lead">Connect clinical forms, assessments and client signatures in one structured workflow, from operations to the client.</p>
+      </div>
+      <figure class="product-dashboard document-visual">
+        <button class="screenshot-button" type="button" data-enlarge data-ui-preview aria-label="Enlarge Clinical Document Management preview"><img src="assets/product/clinical-document-management.webp" alt="Clinical Document Management UI preview showing reusable document templates, assessment and consent records, and signature status" width="2048" height="1371" loading="lazy"></button>
+        <figcaption>Clinical Document Management · UI preview · Fictional data</figcaption>
+        <p class="dashboard-hint">Tap or click to view full size <span aria-hidden="true">↗</span></p>
+        <p class="document-note">Interface is being refined; metrics and additional controls shown are illustrative.</p>
+      </figure>
+      <div class="document-flow">
+        <ol class="document-steps" aria-label="Clinical document workflow">
+          <li><span class="document-step-number" aria-hidden="true">01</span><div><span class="document-role">OPERATIONS</span><h3>Create templates</h3><p>Build reusable intake, consent and clinical assessment forms.</p></div></li>
+          <li><span class="document-step-number" aria-hidden="true">02</span><div><span class="document-role">CLINICIAN</span><h3>Assign to clients</h3><p>Select relevant templates and assign them to the appropriate client.</p></div></li>
+          <li><span class="document-step-number" aria-hidden="true">03</span><div><span class="document-role">CLIENT</span><h3>Complete &amp; sign</h3><p>Clients fill in and sign their assigned documents digitally.</p></div></li>
+        </ol>
+        <a class="text-link" href="#contact">Explore the document workflow <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -199,7 +222,7 @@
       <form id="demo-form" aria-label="Request a demonstration">
         <h3>Request a demo</h3><div class="form-row"><label>Your name<input name="name" required placeholder="Full name" autocomplete="name"></label><label>Work email<input type="email" name="email" required placeholder="you@organization.com" autocomplete="email"></label></div>
         <label>Organization<input name="organization" required placeholder="Organization name" autocomplete="organization"></label>
-        <label>I'm interested in<select name="interest"><option>Care and rehabilitation</option><option>Return to work</option><option>Workplace wellbeing</option><option>Clinical intelligence roadmap</option><option>Multiple solutions / let's discuss</option></select></label>
+        <label>I'm interested in<select name="interest"><option>Care and rehabilitation</option><option>Return to work</option><option>Workplace wellbeing</option><option>Clinical document management</option><option>Clinical intelligence roadmap</option><option>Multiple solutions / let's discuss</option></select></label>
         <button class="button" type="submit">Open demo request email <span aria-hidden="true">↗</span></button>
         <small>Opens your email app with a prepared request. Nothing is submitted automatically. Please don't include client health information.</small><p id="form-status" role="status"></p>
       </form>
@@ -209,12 +232,12 @@
 <footer>
   <div class="container footer-inner">
     <div><a class="brand" href="#home" aria-label="Well@Work home"><img src="assets/wellatwork-logo.webp" alt="" width="283" height="283"><span>Well<span class="brand-at">@</span>Work</span></a><p>Connected care. Everyday progress.</p></div>
-    <div><b>Platform</b><a href="#platform">How it works</a><a href="#experience">Product tour</a><a href="#intelligence">Intelligence</a><a href="#mobile-app">Mobile app</a><a href="#features">Solutions</a></div>
+    <div><b>Platform</b><a href="#platform">How it works</a><a href="#experience">Product tour</a><a href="#documents">Documents</a><a href="#intelligence">Intelligence</a><a href="#mobile-app">Mobile app</a><a href="#features">Solutions</a></div>
     <div><b>Get in touch</b><a href="mailto:hello@wellatwork.ae">hello@wellatwork.ae</a><a href="tel:+971562549981">+971 (56) 254-9981</a><span>Dubai, UAE</span></div>
     <div class="copyright">© 2026 Well@Work. All rights reserved.</div>
   </div>
 </footer>
 <dialog id="screenshot-dialog" class="screenshot-dialog" aria-label="Enlarged product screenshot"><button type="button" class="dialog-close" aria-label="Close screenshot">×</button><img id="enlarged-screenshot" alt=""><p id="enlarged-caption"></p></dialog>
-<script src="app.js?v=20261227e"></script>
+<script src="app.js?v=20261228a"></script>
 </body>
 </html>

@@ -43,7 +43,7 @@ let opener;
 document.querySelectorAll('[data-enlarge]').forEach(button=>button.addEventListener('click',()=>{
   const img=button.querySelector('img');opener=button;
   enlarged.src=img.currentSrc||img.src;enlarged.alt=img.alt;
-  document.getElementById('enlarged-caption').textContent=img.alt+(button.hasAttribute('data-concept-preview')?' · Concept preview · Fictional data':' · Demo data');
+  document.getElementById('enlarged-caption').textContent=img.alt+(button.hasAttribute('data-concept-preview')?' · Concept preview · Fictional data':button.hasAttribute('data-ui-preview')?' · Fictional data':' · Demo data');
   dialog.showModal();
 }));
 dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
